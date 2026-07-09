@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Typing Effect</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:#111;
+}
+
+h1{
+    color:#fff;
+    font-size:55px;
+}
+
+#demo{
+    color:#00ff99;
+}
+
+.cursor{
+    color:#fff;
+    animation:blink .8s infinite;
+}
+
+@keyframes blink{
+    50%{
+        opacity:0;
+    }
+}
+</style>
+</head>
+<body>
+
+<h1>
+    <span id="demo"></span><span class="cursor">|</span>
+</h1>
+
+<script>
+const text = "Frontend Developer";
+let i = 0;
+
+function typing() {
+    if (i < text.length) {
+        document.getElementById("demo").innerHTML += text.charAt(i);
+        i++;
+        setTimeout(typing, 100);
+    }
+}
+
+typing();
+</script>
+
+</body>
+</html>
